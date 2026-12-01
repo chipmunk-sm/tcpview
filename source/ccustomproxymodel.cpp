@@ -25,8 +25,7 @@ CCustomProxyModel::CCustomProxyModel(QObject *parent)
     : QSortFilterProxyModel(parent)
 {
     updateColorMap();
-    m_QRegExp.setCaseSensitivity(Qt::CaseInsensitive);
-    m_QRegExp.setPatternSyntax(QRegExp::RegExp);
+    m_filterRegex.setPatternOptions(QRegularExpression::CaseInsensitiveOption);
 }
 
 void CCustomProxyModel::updateColorMap()
@@ -43,20 +42,23 @@ void CCustomProxyModel::updateColorMap()
 
 void CCustomProxyModel::setFilterRegExpEx(const QString &val)
 {
-    m_QRegExp.setPattern(val);
-    setFilterRegExp(m_QRegExp);
+    m_filterRegex.setPattern(val);
+    invalidateFilter();
 }
 
 bool CCustomProxyModel::filterAcceptsRow(int sourceRow, const QModelIndex &sourceParent) const
 {
 
-    if (filterRegExp().isEmpty())
+    if (m_filterRegex.pattern().isEmpty())
         return true;
+
+    if (!m_filterRegex.isValid())
+        return false;
 
     for (int ind = 0; ind < sourceModel()->columnCount(); ind++)
     {
         QModelIndex index = sourceModel()->index(sourceRow, ind, sourceParent);
-        if(sourceModel()->data(index).toString().contains(filterRegExp()))
+        if(sourceModel()->data(index).toString().contains(m_filterRegex))
             return true;
     }
 

@@ -114,7 +114,7 @@ void CConnectionsTree::UpdateData(SocketInfo * dataSource, bool disableCleanup)
         if(dataSource->commandUpdate)
         {
             dataSource->commandUpdate = false;
-            src->setData(src->index(iRow, COLUMN_DATA_COMMAND), dataSource->command);
+            src->setData(src->index(iRow, COLUMN_DATA_COMMAND), QString::fromUtf8(dataSource->command));
         }
     }
     else
@@ -125,19 +125,19 @@ void CConnectionsTree::UpdateData(SocketInfo * dataSource, bool disableCleanup)
         auto tmpTime = QDateTime::currentDateTime().toString("yy-MM-dd hh:mm:ss.zzz");
 
         src->setData(src->index(iRow, COLUMN_DATA_PROTOCOL),        m_protocol[dataSource->netType]);
-        src->setData(src->index(iRow, COLUMN_DATA_LOCALHOST),       dataSource->localHost);
-        src->setData(src->index(iRow, COLUMN_DATA_LOCALADDRESS),    dataSource->localAddr);
-        src->setData(src->index(iRow, COLUMN_DATA_LOCALPORT),       dataSource->localPort);
+        src->setData(src->index(iRow, COLUMN_DATA_LOCALHOST),       QString::fromUtf8(dataSource->localHost));
+        src->setData(src->index(iRow, COLUMN_DATA_LOCALADDRESS),    QString::fromUtf8(dataSource->localAddr));
+        src->setData(src->index(iRow, COLUMN_DATA_LOCALPORT),       QString::fromUtf8(dataSource->localPort));
         src->setData(src->index(iRow, COLUMN_DATA_STATE),           m_ConnectionStateHelper.getStateName(static_cast<eConnectionTcpState>(dataSource->state)));
         src->setData(src->index(iRow, COLUMN_DATA_STATE),           dataSource->state, DataTyp::DataTyp_TypState);
         src->setData(src->index(iRow, COLUMN_DATA_STATE),           uuid, DataTyp::DataTyp_TypId);
-        src->setData(src->index(iRow, COLUMN_DATA_REMOTEHOST),      dataSource->remoteHost);
-        src->setData(src->index(iRow, COLUMN_DATA_REMOTEADDRESS),   dataSource->remoteAddr);
-        src->setData(src->index(iRow, COLUMN_DATA_REMOTEPORT),      dataSource->remotePort);
+        src->setData(src->index(iRow, COLUMN_DATA_REMOTEHOST),      QString::fromUtf8(dataSource->remoteHost));
+        src->setData(src->index(iRow, COLUMN_DATA_REMOTEADDRESS),   QString::fromUtf8(dataSource->remoteAddr));
+        src->setData(src->index(iRow, COLUMN_DATA_REMOTEPORT),      QString::fromUtf8(dataSource->remotePort));
         src->setData(src->index(iRow, COLUMN_DATA_UID),             CUserName::GetUserNameString(dataSource->uid, dataSource->inode == 0));
         src->setData(src->index(iRow, COLUMN_DATA_INODE),           QString::number(dataSource->inode));
         src->setData(src->index(iRow, COLUMN_DATA_TIME),            tmpTime);
-        src->setData(src->index(iRow, COLUMN_DATA_COMMAND),         dataSource->command);
+        src->setData(src->index(iRow, COLUMN_DATA_COMMAND),         QString::fromUtf8(dataSource->command));
 
         dataSource->commandUpdate = false;
         dataSource->stateUpdate = false;

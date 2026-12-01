@@ -17,6 +17,7 @@
 
 #include "connectionstatehelper.h"
 #include <QSortFilterProxyModel>
+#include <QRegularExpression>
 #include <atomic>
 
 #ifndef CCUSTOMPROXYMODEL_H
@@ -42,7 +43,7 @@ public:
     void updateColorMap();
 protected:
     bool filterAcceptsRow(int sourceRow, const QModelIndex &sourceParent) const Q_DECL_OVERRIDE;
-    QRegExp m_QRegExp;
+    QRegularExpression m_filterRegex;
     virtual QVariant data(const QModelIndex &index, int role) const override;
     std::atomic<bool> m_updateColor = ATOMIC_FLAG_INIT;
     mutable std::map<eConnectionTcpState, ColorItem> m_color;

@@ -3,6 +3,10 @@ version: 3.0.{build}.{branch}
 environment:
   matrix:
 
+    - job_name: "ubuntu.22.04.qt6"
+      APPVEYOR_BUILD_WORKER_IMAGE: ubuntu2204
+      QT_VERSION: qt6
+
       #Ubuntu2204 - Ubuntu 22.04 (Jammy Jellyfish)
     - job_name: "ubuntu.22.04"
       APPVEYOR_BUILD_WORKER_IMAGE: ubuntu2204
@@ -41,6 +45,12 @@ build_script:
         else
           export QT_SELECT=qt5
         fi
-    - sh: qmake --version
-    - sh: qmake -qt=$QT_VERSION
+    - sh: |
+        if [ "$QT_VERSION" = "qt6" ]; then
+          QMAKE=qmake6
+        else
+          QMAKE="qmake -qt=$QT_VERSION"
+        fi
+        $QMAKE --version
+        $QMAKE
     - sh: make -j$(nproc)
