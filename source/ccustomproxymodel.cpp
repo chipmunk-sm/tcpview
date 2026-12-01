@@ -42,8 +42,14 @@ void CCustomProxyModel::updateColorMap()
 
 void CCustomProxyModel::setFilterRegExpEx(const QString &val)
 {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
+    beginFilterChange();
+    m_filterRegex.setPattern(val);
+    endFilterChange();
+#else
     m_filterRegex.setPattern(val);
     invalidateFilter();
+#endif
 }
 
 bool CCustomProxyModel::filterAcceptsRow(int sourceRow, const QModelIndex &sourceParent) const
