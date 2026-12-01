@@ -49,11 +49,8 @@ void CCustomProxyModel::setFilterRegExpEx(const QString &val)
 bool CCustomProxyModel::filterAcceptsRow(int sourceRow, const QModelIndex &sourceParent) const
 {
 
-    if (m_filterRegex.pattern().isEmpty())
+    if (m_filterRegex.pattern().isEmpty() || !m_filterRegex.isValid())
         return true;
-
-    if (!m_filterRegex.isValid())
-        return false;
 
     for (int ind = 0; ind < sourceModel()->columnCount(); ind++)
     {
