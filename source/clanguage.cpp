@@ -110,6 +110,6 @@ QString CLanguage::ExtractLanguageName(const QString &fileName)
     Q_UNUSED(writeLanguageName)
 
     QTranslator translator;
-    translator.load(fileName);
+    (void) translator.load(fileName);
     return translator.translate("QObject", "English");
 }
