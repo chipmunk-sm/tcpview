@@ -65,14 +65,23 @@ Loop through  /proc/pid/fd/ for collect "inode list" and associated "command lin
 
 # How to build
 
+TcpView builds with Qt 6 or Qt 5. CI checks Qt 6 on Ubuntu 22.04, 24.04, 26.04 and Qt 5 on Ubuntu 20.04, 22.04, 24.04.
+
 ## Install the build-dependencies on the host system
 
+Qt 6:
+
 ```bash
-$ sudo apt-get install build-essential
-$ sudo apt-get install qtcreator
-$ sudo apt-get install qt5-default
-$ sudo apt-get install uuid-dev
+$ sudo apt-get install build-essential qt6-base-dev uuid-dev
 ```
+
+Qt 5:
+
+```bash
+$ sudo apt-get install build-essential qtbase5-dev qt5-qmake uuid-dev
+```
+
+Optionally install `qtcreator` to edit and build the project in the IDE.
 
 ## Clone
 Open terminal in your preferred folder:
@@ -83,12 +92,22 @@ $ git clone https://github.com/chipmunk-sm/tcpview.git
 
 ## Build
 
-Either open `tcpview.pro` with Qt Creator for editing and building, or from the terminal:
+Either open `tcpview.pro` with Qt Creator for editing and building, or from the terminal.
+
+Qt 6:
 
 ```bash
 $ cd tcpview
-$ qmake
-$ make
+$ qmake6
+$ make -j$(nproc)
+```
+
+Qt 5:
+
+```bash
+$ cd tcpview
+$ /usr/lib/qt5/bin/qmake
+$ make -j$(nproc)
 ```
 
 ## Run tcpview
