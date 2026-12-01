@@ -1,0 +1,46 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.os }} ${{ matrix.qt }}
+    runs-on: ubuntu-latest
+    container: ubuntu:${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: "20.04", qt: qt5 }
+          - { os: "22.04", qt: qt5 }
+          - { os: "22.04", qt: qt6 }
+          - { os: "24.04", qt: qt5 }
+          - { os: "24.04", qt: qt6 }
+          - { os: "26.04", qt: qt6 }
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Install dependencies
+        run: |
+          apt-get update
+          if [ "${{ matrix.qt }}" = "qt6" ]; then
+            apt-get install -y --no-install-recommends g++ make uuid-dev qt6-base-dev
+          else
+            apt-get install -y --no-install-recommends g++ make uuid-dev qtbase5-dev qt5-qmake
+          fi
+
+      - name: Build
+        run: |
+          if [ "${{ matrix.qt }}" = "qt6" ]; then
+            qmake6
+          else
+            /usr/lib/qt5/bin/qmake
+          fi
+          make -j"$(nproc)"

@@ -22,6 +22,7 @@
 #include <QFileInfo>
 #include <QCoreApplication>
 #include <QLocale>
+#include <QRegularExpression>
 #include <iostream>
 
 CLanguage::CLanguage()
@@ -68,9 +69,9 @@ void CLanguage::SetLangByLocale()
         return;
     //xx
 #if (QT_VERSION_MAJOR >= 5 && QT_VERSION_MINOR >= 15) || QT_VERSION_MAJOR >= 6
-    auto list = localeName.split(QRegExp("(_|-)"), Qt::SkipEmptyParts);
+    auto list = localeName.split(QRegularExpression("[_-]"), Qt::SkipEmptyParts);
 #else
-    auto list = localeName.split(QRegExp("(_|-)"), QString::SkipEmptyParts);
+    auto list = localeName.split(QRegularExpression("[_-]"), QString::SkipEmptyParts);
 #endif
     foreach (auto tmp, list)
     {
@@ -109,6 +110,6 @@ QString CLanguage::ExtractLanguageName(const QString &fileName)
     Q_UNUSED(writeLanguageName)
 
     QTranslator translator;
-    translator.load(fileName);
+    (void) translator.load(fileName);
     return translator.translate("QObject", "English");
 }
